@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CASE 404 | The Mystery</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --green: #071b16;
+    --green2: #0d2921;
+    --cream: #eee5d0;
+    --gold: #c7a65a;
+    --white: #f8f5ed;
+    --muted: #a8a397;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--green);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* NAVBAR */
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    z-index: 1000;
+
+    background: rgba(7,27,22,0.75);
+    backdrop-filter: blur(14px);
+
+    border-bottom: 1px solid rgba(199,166,90,0.2);
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(4,15,12,0.45),
+            rgba(4,15,12,0.92)
+        ),
+        url("images/home.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    position: relative;
+}
+
+.hero-content {
+    max-width: 900px;
+    padding: 30px;
+    animation: fadeUp 1.4s ease;
+}
+
+.small-title {
+    color: var(--gold);
+    letter-spacing: 7px;
+    font-size: 12px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(65px, 11vw, 145px);
+    line-height: 0.8;
+    font-weight: 500;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero-description {
+    max-width: 600px;
+    margin: 35px auto;
+    color: var(--cream);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.button {
+    display: inline-block;
+    padding: 15px 35px;
+
+    border: 1px solid var(--gold);
+
+    color: var(--gold);
+    text-decoration: none;
+
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    transition: 0.4s;
+}
+
+.button:hover {
+    background: var(--gold);
+    color: var(--green);
+}
+
+/* SECTION */
+
+section {
+    padding: 130px 8%;
+}
+
+.section-label {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(45px, 6vw, 80px);
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+.section-text {
+    max-width: 650px;
+    color: var(--muted);
+    line-height: 2;
+}
+
+/* INTRO */
+
+.intro {
+    background: var(--cream);
+    color: var(--green);
+}
+
+.intro .section-text {
+    color: #5e5b53;
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.intro-image {
+    height: 600px;
+    overflow: hidden;
+}
+
+.intro-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s;
+}
+
+.intro-image:hover img {
+    transform: scale(1.05);
+}
+
+/* CASE FILE */
+
+.case {
+    background: var(--green2);
+}
+
+.case-header {
+    max-width: 800px;
+    margin-bottom: 70px;
+}
+
+/* CHARACTERS */
+
+.characters {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    height: 470px;
+    background: #071712;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    filter: grayscale(30%);
+    transition: 0.7s;
+}
+
+.card:hover img {
+    transform: scale(1.08);
+    filter: grayscale(0%);
+}
+
+.card-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+
+    padding: 30px;
+
+    background: linear-gradient(
+        transparent,
+        rgba(0,0,0,0.95)
+    );
+}
+
+.card-number {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    margin-top: 8px;
+}
+
+/* QUOTE */
+
+.quote {
+    text-align: center;
+    background: var(--green);
+}
+
+.quote-mark {
+    color: var(--gold);
+    font-family: serif;
+    font-size: 100px;
+    line-height: 0.5;
+}
+
+.quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 5vw, 60px);
+    max-width: 900px;
+    margin: 30px auto;
+    line-height: 1.1;
+}
+
+/* THANK YOU */
+
+.thankyou {
+    min-height: 90vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(5,18,14,0.65),
+            rgba(5,18,14,0.95)
+        ),
+        url("images/thankyou.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.thankyou h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(60px, 10vw, 130px);
+    font-weight: 500;
+}
+
+.thankyou p {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 50px 20px;
+
+    border-top: 1px solid rgba(199,166,90,0.15);
+
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    .intro-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .intro-image {
+        height: 450px;
+    }
+
+    .characters {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 90px 7%;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="logo">CASE 404</div>
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="#home">Home</a>
+        </li>
+
+        <li>
+            <a href="#story">The Story</a>
+        </li>
+
+        <li>
+            <a href="#suspects">Suspects</a>
+        </li>
+
+        <li>
+            <a href="#end">Thank You</a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="small-title">
+            A Fictional Mystery
+        </div>
+
+        <h1>
+            WHO<br>
+            <span>DID IT?</span>
+        </h1>
+
+        <p class="hero-description">
+
+            One night.  
+            One mystery.  
+            Three suspicious people.
+
+            <br><br>
+
+            Welcome to the case.
+
+        </p>
+
+        <a href="#story" class="button">
+          Click let's  Enter The Case
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- INTRO -->
+
+<section class="intro" id="story">
+
+    <div class="intro-grid">
+
+        <div>
+
+            <div class="section-label">
+                CASE FILE 001
+            </div>
+
+            <h2 class="section-title">
+                It was supposed to be<br>
+                a normal schol day.
+            </h2>
+
+            <p class="section-text">
+
+                Until something went terribly wrong.We heard someone has installed a bomb.Everyone's dream of making school blast is going to come true...
+
+                <br><br>
+
+                Three chomus were present.
+                Everyone has a story.
+                
+
+                <br><br>
+
+                MAKE A GUESS WHO DID IT?
+
+                <br><br>
+
+                Your job is simple:
+
+                <strong>
+                    Find out what really happened.
+                </strong>
+
+            </p>
+
+        </div>
+
+        <div class="intro-image">
+
+            <img src="images/intro.png" alt="Case introduction">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SUSPECTS -->
+
+<section class="case" id="suspects">
+
+    <div class="case-header">
+
+        <div class="section-label">
+            THE PEOPLE INVOLVED
+        </div>
+
+        <h2 class="section-title">
+            Everyone is<br>
+            a suspect.
+        </h2>
+
+        <p class="section-text">
+
+            Three faces. Three stories.
+            One truth.
+
+            <br><br>
+
+            Look carefully.
+            You never know who is hiding something.
+
+        </p>
+
+    </div>
+
+
+    <div class="characters">
+
+
+        <!-- AAKRIT -->
+
+        <div class="card">
+
+            <img src="images/aakrit.png" alt="Aakrit">
+
+            <div class="card-info">
+
+                <div class="card-number">
+                    SUSPECT 01
+                </div>
+
+                <h3>Bookworm</h3>
+
+            </div>
+
+        </div>
+
+
+        <!-- NIMESH -->
+
+        <div class="card">
+
+            <img src="images/nimesh.png" alt="NIMESH">
+
+            <div class="card-info">
+
+                <div class="card-number">
+                    SUSPECT 02
+                </div>
+
+                <h3>sleephead</h3>
+
+            </div>
+
+        </div>
+
+
+        <!-- AADEEV -->
+
+        <div class="card">
+
+            <img src="images/aadev.png" alt="AADEEV">
+
+            <div class="card-info">
+
+                <div class="card-number">
+                    SUSPECT 03
+                </div>
+
+                <h3>the stalker</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASE 404 | Evidence</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #111;
+            color: #eee;
+            font-family: Georgia, "Times New Roman", serif;
+            min-height: 100vh;
+        }
+
+        .page {
+            min-height: 100vh;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .case-number {
+            font-size: 15px;
+            letter-spacing: 5px;
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-size: 38px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .line {
+            width: 100%;
+            height: 1px;
+            background: #555;
+            margin: 20px 0;
+        }
+
+        .photos {
+            flex: 1;
+            display: flex;
+            width: 100%;
+            gap: 18px;
+        }
+
+        .photo {
+            width: 50%;
+            background: #222;
+            border: 1px solid #555;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .caption {
+            text-align: center;
+            padding: 12px 5px 4px;
+            color: #aaa;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+            font-size: 26px;
+            letter-spacing: 2px;
+        }
+
+        .next-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 25px;
+            border: 1px solid #777;
+            color: #eee;
+            text-decoration: none;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .next-button:hover {
+            background: #eee;
+            color: #111;
+        }
+
+        @media (max-width: 700px) {
+            .photos {
+                flex-direction: column;
+            }
+
+            .photo {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page">
+
+        <div class="header">
+            <div class="case-number">CASE 404</div>
+            <h1>LETS SEE, WHO DID IT? </h1>
+            <div class="line"></div>
+        </div>
+
+        <div class="photos">
+
+            <!-- FIRST PHOTO -->
+            <div class="photo">
+                <img src="./images/chetan.png" alt="WHAT HAPPENED">                <div class="caption">WHAT HAPPEND</div>
+            </div>
+
+            <!-- SECOND PHOTO -->
+            <div class="photo">
+               <img src="./images/blast.png" alt="The result">                <div class="caption">The result</div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            IT WAS ALL THE WORK OF PAKISTINI CHETAN.
+            
+              <br>  
+</div>
+
+</body>
+</html>
+
+<!-- DRAMATIC QUOTE -->
+
+<section class="quote">
+
+    <div class="quote-mark">
+        “
+    </div>
+
+    <div class="quote-text">
+
+        Everyone has something
+        to hide.Everyone is a dallal...
+
+    </div>
+
+    <div class="section-label">
+       CONCLUSION .... CHETAN SIR WAS THE SPY AND HAS COMPLETED HIS MISSION.
+
+    </div>
+
+</section>
+
+
+<!-- THANK YOU -->
+
+<section class="thankyou" id="end">
+
+    <div>
+
+        <div class="section-label">
+            CASE CLOSED
+        </div>
+
+        <h2>
+            Thank You.
+        </h2>
+
+        <p>
+            MADE WITH CHAOS • CINEMA • 
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    A fictional student production
+
+    <br><br>
+
+    <span>CASE 404</span>
+
+</footer>
+
+
+</body>
+</html>
